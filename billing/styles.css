@@ -1,0 +1,288 @@
+:root{
+  --bg: #0b1220;
+  --panel: rgba(255,255,255,.06);
+  --panel2: rgba(255,255,255,.08);
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.65);
+  --border: rgba(255,255,255,.12);
+  --shadow: 0 12px 32px rgba(0,0,0,.35);
+  --primary: #6ee7ff;
+  --primary2: #a78bfa;
+  --danger: #ff6b6b;
+  --ok: #2ee59d;
+  --radius: 16px;
+  --radiusSm: 12px;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: var(--font);
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(167,139,250,.25), transparent 60%),
+    radial-gradient(1200px 600px at 90% 20%, rgba(110,231,255,.18), transparent 60%),
+    radial-gradient(900px 500px at 50% 120%, rgba(46,229,157,.10), transparent 60%),
+    var(--bg);
+}
+
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+input,select{
+  width:100%;
+  padding:10px 12px;
+  border-radius: 12px;
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.05);
+  outline:none;
+}
+input:focus,select:focus{border-color: rgba(110,231,255,.5); box-shadow: 0 0 0 3px rgba(110,231,255,.12);}
+
+.appHeader{
+  position: sticky;
+  top:0;
+  z-index: 10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:16px 18px;
+  border-bottom:1px solid var(--border);
+  background: rgba(11,18,32,.72);
+  backdrop-filter: blur(10px);
+}
+.brand{display:flex; align-items:center; gap:12px}
+.brandMark{
+  width:38px;height:38px;border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  box-shadow: 0 12px 22px rgba(110,231,255,.18);
+}
+.brandTitle{font-weight:800; letter-spacing:.2px}
+.brandSub{color: var(--muted); font-size: 12px; margin-top:2px}
+
+.tabs{display:flex; gap:8px; flex-wrap:wrap}
+.tabBtn{
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.04);
+  padding:10px 12px;
+  border-radius: 999px;
+  cursor:pointer;
+}
+.tabBtn.isActive{
+  border-color: rgba(110,231,255,.45);
+  background: linear-gradient(135deg, rgba(110,231,255,.16), rgba(167,139,250,.14));
+}
+
+.container{max-width: 1200px; margin: 0 auto; padding: 18px}
+.tabPanel{display:none}
+.tabPanel.isActive{display:block}
+
+.twoCol{
+  display:grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap:16px;
+}
+@media (max-width: 980px){
+  .twoCol{grid-template-columns: 1fr}
+  .appHeader{flex-wrap:wrap}
+}
+
+.panel{
+  border:1px solid var(--border);
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px;
+}
+.panelHeader{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom: 12px}
+.innerPanel{box-shadow:none; background: rgba(255,255,255,.04)}
+.h2{font-size: 18px; margin: 0 0 4px 0}
+.h3{font-size: 15px; margin: 0 0 8px 0}
+.muted{color: var(--muted); margin:0; font-size: 13px}
+.mutedSmall{color: var(--muted); font-size: 12px; margin-top:10px; word-break: break-all}
+
+.row{display:flex; align-items:center; gap:10px}
+.gapSm{gap:8px}
+.grow{flex:1}
+.right{text-align:right}
+
+.btn{
+  border:1px solid rgba(110,231,255,.25);
+  background: rgba(110,231,255,.12);
+  padding:10px 12px;
+  border-radius: 12px;
+  cursor:pointer;
+  transition: transform .05s ease, background .15s ease, border-color .15s ease;
+}
+.btn:hover{background: rgba(110,231,255,.18); border-color: rgba(110,231,255,.45)}
+.btn:active{transform: translateY(1px)}
+.btnPrimary{
+  border-color: rgba(46,229,157,.35);
+  background: rgba(46,229,157,.14);
+}
+.btnPrimary:hover{background: rgba(46,229,157,.20); border-color: rgba(46,229,157,.55)}
+.btnGhost{
+  border-color: var(--border);
+  background: rgba(255,255,255,.03);
+}
+.btnGhost:hover{background: rgba(255,255,255,.06)}
+.iconBtn{
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  width: 36px; height: 36px;
+  border-radius: 12px;
+  cursor:pointer;
+}
+
+.field{display:flex; flex-direction:column; gap:6px}
+.label{font-size: 12px; color: var(--muted)}
+.hint{font-size: 12px; color: var(--muted)}
+
+.chipRow{display:flex; gap:8px; flex-wrap:wrap; margin: 10px 0 12px}
+.chip{
+  padding:8px 10px;
+  border-radius: 999px;
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  cursor:pointer;
+  font-size: 13px;
+}
+.chip.isActive{border-color: rgba(110,231,255,.45); background: rgba(110,231,255,.12)}
+
+.menuGrid{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap:10px;
+}
+@media (max-width: 1100px){.menuGrid{grid-template-columns: repeat(2, minmax(0, 1fr))}}
+@media (max-width: 560px){.menuGrid{grid-template-columns: 1fr}}
+
+.menuCard{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding: 10px;
+  border-radius: 14px;
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  cursor:pointer;
+}
+.menuCard:hover{background: rgba(255,255,255,.05)}
+.menuThumb{
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  object-fit: cover;
+}
+.menuName{font-weight: 700}
+.menuMeta{color: var(--muted); font-size: 12px; margin-top: 2px}
+.menuPrice{margin-left:auto; font-weight: 800}
+
+.cartList{display:flex; flex-direction:column; gap:8px; min-height: 80px}
+.cartItem{
+  display:grid;
+  grid-template-columns: 1fr auto;
+  gap:10px;
+  padding: 10px;
+  border-radius: 14px;
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.03);
+}
+.qty{
+  display:flex; align-items:center; gap:8px; justify-content:flex-end;
+}
+.qtyBtn{
+  width: 32px; height: 32px; border-radius: 10px;
+  border:1px solid var(--border); background: rgba(255,255,255,.03);
+  cursor:pointer;
+}
+.qtyNum{min-width: 24px; text-align:center}
+.danger{color: var(--danger)}
+
+.totals{
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top:1px solid var(--border);
+}
+.totalsRow{display:flex; align-items:center; justify-content:space-between; padding:6px 0}
+.totalsRowBig{padding-top:10px; font-size: 18px}
+.pill{
+  margin-left: 8px;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.03);
+}
+.actions{display:grid; grid-template-columns: 1fr; gap:8px; margin-top: 12px}
+@media (min-width: 680px){.actions{grid-template-columns: 1fr 1fr 1fr}}
+
+.formGrid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:12px;
+}
+.span2{grid-column: span 2}
+@media (max-width: 720px){
+  .formGrid{grid-template-columns: 1fr}
+  .span2{grid-column: auto}
+}
+
+.tableWrap{overflow:auto}
+.table{width:100%; border-collapse: collapse}
+.table th,.table td{
+  padding:10px 10px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  vertical-align: top;
+}
+.table th{color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing:.06em}
+.table tr:hover td{background: rgba(255,255,255,.02)}
+
+.kpis{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap:10px;
+  margin: 12px 0;
+}
+@media (max-width: 720px){.kpis{grid-template-columns:1fr}}
+.kpi{
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  border-radius: 14px;
+  padding: 12px;
+}
+.kpiLabel{color: var(--muted); font-size: 12px}
+.kpiValue{font-size: 18px; font-weight: 800; margin-top: 6px}
+
+.modal{border:none; padding:0; background: transparent}
+.modal::backdrop{background: rgba(0,0,0,.55)}
+.modalCard{
+  width: min(520px, calc(100vw - 24px));
+  border-radius: 18px;
+  border:1px solid var(--border);
+  background: rgba(11,18,32,.92);
+  box-shadow: var(--shadow);
+  padding: 14px;
+}
+.modalHeader{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 8px}
+.modalBody{display:flex; flex-direction:column; align-items:center; padding: 10px 0}
+
+.printArea{display:none}
+
+@media print{
+  body{background:white; color:black}
+  .appHeader,.container,.modal{display:none !important}
+  .printArea{display:block}
+  .receipt{
+    width: 76mm;
+    padding: 6mm;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+  .receipt h1{font-size: 16px; margin:0 0 6px 0}
+  .receipt .muted{color:#333}
+  .receipt .line{display:flex; justify-content:space-between}
+  .receipt .hr{border-top:1px dashed #444; margin: 8px 0}
+}

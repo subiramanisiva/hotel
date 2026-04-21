@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Billing</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="appHeader">
+      <div class="brand">
+        <div class="brandMark" aria-hidden="true"></div>
+        <div>
+          <div class="brandTitle">Billing</div>
+          <div class="brandSub">Simple POS (offline)</div>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="App sections">
+        <button class="tabBtn isActive" type="button" data-tab="billing">Billing</button>
+        <button class="tabBtn" type="button" data-tab="menu">Manage Menu</button>
+        <button class="tabBtn" type="button" data-tab="reports">Reports</button>
+      </nav>
+
+      <div class="headerRight">
+        <button class="btn btnGhost" type="button" id="btnResetDemo" title="Reset menu + sales">
+          Reset
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="tabPanel isActive" id="tab-billing" data-tab-panel="billing">
+        <div class="twoCol">
+          <div class="panel">
+            <div class="panelHeader">
+              <div>
+                <h2 class="h2">Menu</h2>
+                <p class="muted">Click an item to add to cart.</p>
+              </div>
+
+              <div class="row">
+                <label class="field">
+                  <span class="label">Search</span>
+                  <input id="menuSearch" type="search" placeholder="Type to filter…" />
+                </label>
+              </div>
+            </div>
+
+            <div class="chipRow" id="categoryChips" aria-label="Menu categories"></div>
+            <div class="menuGrid" id="menuGrid" aria-live="polite"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panelHeader">
+              <div>
+                <h2 class="h2">Cart</h2>
+                <p class="muted" id="cartMeta">0 items</p>
+              </div>
+              <div class="row">
+                <button class="btn btnGhost" type="button" id="btnClearCart">Clear cart</button>
+              </div>
+            </div>
+
+            <div class="cartList" id="cartList"></div>
+
+            <div class="totals">
+              <div class="totalsRow"><span>Subtotal</span><strong id="subtotalValue">₹0.00</strong></div>
+              <div class="totalsRow">
+                <span class="row">
+                  Tax
+                  <span class="pill" id="taxRatePill">0%</span>
+                </span>
+                <strong id="taxValue">₹0.00</strong>
+              </div>
+              <div class="totalsRow totalsRowBig"><span>Total</span><strong id="totalValue">₹0.00</strong></div>
+            </div>
+
+            <div class="actions">
+              <button class="btn" type="button" id="btnPayQr">Pay now (QR)</button>
+              <button class="btn btnPrimary" type="button" id="btnCompleteSale">Complete sale</button>
+              <button class="btn btnGhost" type="button" id="btnPrintBill">Print bill</button>
+            </div>
+
+            <div class="row gapSm">
+              <label class="field grow">
+                <span class="label">UPI ID (optional)</span>
+                <input id="upiId" type="text" placeholder="example@upi" />
+              </label>
+              <label class="field">
+                <span class="label">Tax %</span>
+                <input id="taxRate" type="number" min="0" max="28" step="0.5" value="0" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tabPanel" id="tab-menu" data-tab-panel="menu">
+        <div class="panel">
+          <div class="panelHeader">
+            <div>
+              <h2 class="h2">Manage Menu (CRUD)</h2>
+              <p class="muted">Add, edit, activate/deactivate, or delete items.</p>
+            </div>
+          </div>
+
+          <form id="menuForm" class="formGrid" autocomplete="off">
+            <input type="hidden" id="menuId" />
+            <label class="field">
+              <span class="label">Name</span>
+              <input id="menuName" required placeholder="Idli" />
+            </label>
+            <label class="field">
+              <span class="label">Category</span>
+              <input id="menuCategory" required placeholder="Idli" list="categoryList" />
+              <datalist id="categoryList"></datalist>
+            </label>
+            <label class="field">
+              <span class="label">Price (₹)</span>
+              <input id="menuPrice" required type="number" min="0" step="0.5" value="0" />
+            </label>
+            <label class="field">
+              <span class="label">Active</span>
+              <select id="menuActive">
+                <option value="true" selected>Active</option>
+                <option value="false">Inactive</option>
+              </select>
+            </label>
+            <label class="field span2">
+              <span class="label">Image</span>
+              <input id="menuImageFile" type="file" accept="image/*" />
+              <span class="hint">Optional. Stored locally in your browser.</span>
+            </label>
+
+            <div class="row span2 gapSm">
+              <button class="btn btnPrimary" type="submit" id="btnSaveMenu">Save</button>
+              <button class="btn btnGhost" type="button" id="btnCancelEdit">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panelHeader">
+            <div>
+              <h2 class="h2">Items</h2>
+              <p class="muted" id="menuCount">0 items</p>
+            </div>
+          </div>
+          <div class="tableWrap">
+            <table class="table" id="menuTable">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Category</th>
+                  <th class="right">Price</th>
+                  <th>Active</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="menuTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="tabPanel" id="tab-reports" data-tab-panel="reports">
+        <div class="panel">
+          <div class="panelHeader">
+            <div>
+              <h2 class="h2">Monthly Sales Report</h2>
+              <p class="muted">Sales are stored locally on this device.</p>
+            </div>
+            <div class="row gapSm">
+              <label class="field">
+                <span class="label">Month</span>
+                <input id="reportMonth" type="month" />
+              </label>
+              <button class="btn btnGhost" type="button" id="btnExportCsv">Export CSV</button>
+              <button class="btn btnGhost" type="button" id="btnClearSales">Clear sales</button>
+            </div>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi">
+              <div class="kpiLabel">Orders</div>
+              <div class="kpiValue" id="kpiOrders">0</div>
+            </div>
+            <div class="kpi">
+              <div class="kpiLabel">Revenue</div>
+              <div class="kpiValue" id="kpiRevenue">₹0.00</div>
+            </div>
+            <div class="kpi">
+              <div class="kpiLabel">Top item</div>
+              <div class="kpiValue" id="kpiTopItem">—</div>
+            </div>
+          </div>
+
+          <div class="twoCol">
+            <div class="panel innerPanel">
+              <h3 class="h3">Top items</h3>
+              <div id="topItems"></div>
+            </div>
+            <div class="panel innerPanel">
+              <h3 class="h3">Sales</h3>
+              <div class="tableWrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Items</th>
+                      <th class="right">Total</th>
+                      <th>Pay</th>
+                    </tr>
+                  </thead>
+                  <tbody id="salesTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="modal" id="qrModal">
+      <form method="dialog" class="modalCard">
+        <div class="modalHeader">
+          <h3 class="h3">Pay now (QR)</h3>
+          <button class="iconBtn" value="cancel" aria-label="Close">✕</button>
+        </div>
+        <div class="modalBody">
+          <canvas id="qrCanvas" width="240" height="240" aria-label="Payment QR code"></canvas>
+          <div class="mutedSmall" id="qrText"></div>
+          <div class="row gapSm">
+            <button class="btn btnGhost" type="button" id="btnCopyPayString">Copy</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <section id="printArea" class="printArea" aria-hidden="true"></section>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
